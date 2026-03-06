@@ -1,0 +1,10 @@
+services:
+  - type: web
+    name: adaconfirmed
+    env: node
+    plan: free
+    buildCommand: npm install && npx playwright install-deps chromium && npx playwright install chromium && npm run build
+    startCommand: npm run start
+    envVars:
+      - key: NODE_VERSION
+        value: 20
